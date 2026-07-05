@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>同行四章 · Four Chapters Together</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+  .hub-path {
+    position: relative;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 20px 0 10px;
+  }
+
+  .hub-line {
+    position: absolute;
+    left: 50%;
+    top: 40px;
+    bottom: 40px;
+    width: 4px;
+    background: repeating-linear-gradient(180deg, #a8c4a0 0 12px, transparent 12px 20px);
+    transform: translateX(-50%);
+    z-index: 0;
+  }
+
+  .hub-node {
+    position: relative;
+    z-index: 1;
+    display: block;
+    margin: 0 auto 28px;
+    max-width: 340px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 3px 16px rgba(0,0,0,0.08);
+    text-decoration: none;
+    color: inherit;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .hub-node:not(.locked):hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 22px rgba(0,0,0,0.12);
+  }
+
+  .hub-node.locked {
+    opacity: 0.5;
+    pointer-events: none;
+    filter: grayscale(0.4);
+  }
+
+  .hub-node.done { border: 2px solid #4a7c59; }
+
+  .hub-node-top {
+    padding: 14px 18px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hub-node-top .n {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.28);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold; font-size: 1.05rem;
+    flex-shrink: 0;
+  }
+
+  .hub-node-top h3 { font-size: 1.05rem; }
+  .hub-node-top span { font-size: 0.78rem; opacity: 0.9; display: block; margin-top: 2px; }
+
+  .hub-node-bottom {
+    padding: 10px 18px 14px;
+    font-size: 0.82rem;
+    color: #666;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .status-tag {
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    border-radius: 20px;
+    background: #f0f0f0;
+    color: #888;
+  }
+
+  .status-tag.open { background: #e8f5e9; color: #2e7d32; }
+  .status-tag.done { background: #e3f2fd; color: #1565c0; }
+
+  .n1 .hub-node-top { background: #e8a838; }
+  .n2 .hub-node-top { background: #5b8fd4; }
+  .n3 .hub-node-top { background: #9b72c4; }
+  .n4 .hub-node-top { background: #e07070; }
+
+  .hub-intro {
+    text-align: center;
+    max-width: 420px;
+    margin: 0 auto 24px;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #555;
+  }
+
+  .hub-start {
+    text-align: center;
+    margin-top: 8px;
+  }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🐕 同行四章</h1>
+  <p>以抚慰犬的视角，走过出生、训练、分配与服务四段同行路</p>
+  <p class="title-en">Four Chapters Together</p>
+</header>
+
+<div class="layout">
+  <aside class="sidebar sidebar-left" id="sidebar-left"></aside>
+
+  <main class="main-center">
+    <p class="hub-intro">
+      欢迎踏上这段同行之旅。中间是一条生命小路，依次经过四个章节。<br>
+      点击已解锁的板块，进入该章节的独立页面。
+    </p>
+
+    <div class="hub-path">
+      <div class="hub-line"></div>
+
+      <a href="part1.html" class="hub-node n1" id="node-1">
+        <div class="hub-node-top">
+          <div class="n">1</div>
+          <div><h3>出生</h3><span>选择品种，认识抚慰犬</span></div>
+        </div>
+        <div class="hub-node-bottom">
+          <span>了解适合成为抚慰犬的品种</span>
+          <span class="status-tag" id="tag-1">可进入</span>
+        </div>
+      </a>
+
+      <a href="part2.html" class="hub-node n2 locked" id="node-2">
+        <div class="hub-node-top">
+          <div class="n">2</div>
+          <div><h3>训练</h3><span>通过互动训练，成为合格抚慰犬</span></div>
+        </div>
+        <div class="hub-node-bottom">
+          <span>完成五项实操训练科目</span>
+          <span class="status-tag" id="tag-2">未解锁</span>
+        </div>
+      </a>
+
+      <a href="part3.html" class="hub-node n3 locked" id="node-3">
+        <div class="hub-node-top">
+          <div class="n">3</div>
+          <div><h3>售卖</h3><span>了解抚慰犬的分配与获取渠道</span></div>
+        </div>
+        <div class="hub-node-bottom">
+          <span>阅读科普，无需操作</span>
+          <span class="status-tag" id="tag-3">未解锁</span>
+        </div>
+      </a>
+
+      <a href="part4.html" class="hub-node n4 locked" id="node-4">
+        <div class="hub-node-top">
+          <div class="n">4</div>
+          <div><h3>服务</h3><span>陪伴有心理困扰的青少年</span></div>
+        </div>
+        <div class="hub-node-bottom">
+          <span>先学习再实践，帮助青少年</span>
+          <span class="status-tag" id="tag-4">未解锁</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="hub-start">
+      <a href="part1.html" class="btn btn-warn" id="btn-start">从第一章开始 →</a>
+    </div>
+  </main>
+
+  <aside class="sidebar sidebar-right" id="sidebar-right"></aside>
+</div>
+
+<footer>同行四章 Four Chapters Together · 仅供教育与科普用途</footer>
+
+<script src="common.js"></script>
+<script>
+function updateHub() {
+  for (let i = 1; i <= 4; i++) {
+    const node = document.getElementById('node-' + i);
+    const tag  = document.getElementById('tag-' + i);
+    const unlocked = isPartUnlocked(i);
+    const done = isPartCompleted(i);
+
+    node.classList.toggle('locked', !unlocked);
+    node.classList.toggle('done', done);
+
+    if (done) {
+      tag.textContent = '已完成';
+      tag.className = 'status-tag done';
+    } else if (unlocked) {
+      tag.textContent = '可进入';
+      tag.className = 'status-tag open';
+    } else {
+      tag.textContent = '未解锁';
+      tag.className = 'status-tag';
+    }
+  }
+
+  const state = loadState();
+  const btn = document.getElementById('btn-start');
+  if (state.maxPart > 1 && state.completedParts.length < 4) {
+    btn.textContent = '继续旅程 →';
+    btn.href = 'part' + Math.min(state.maxPart, 4) + '.html';
+  } else {
+    btn.textContent = '从第一章开始 →';
+    btn.href = 'part1.html';
+  }
+}
+
+window.addEventListener('comfortDogReset', updateHub);
+
+document.addEventListener('DOMContentLoaded', () => {
+  initSidebars();
+  updateHub();
+});
+</script>
+</body>
+</html>

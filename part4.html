@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>同行四章 · 第四章 服务</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+  .phase-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid #e8c4c4;
+  }
+  .phase-tab {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    font-size: 0.85rem;
+    background: #fff;
+    color: #888;
+  }
+  .phase-tab.active {
+    background: #e07070;
+    color: #fff;
+    font-weight: bold;
+  }
+  .phase-tab.done { background: #fde8e8; color: #c0392b; }
+
+  .learn-card {
+    background: #fff8f0;
+    border: 2px solid #f0d9b5;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .learn-card h4 {
+    font-size: 0.95rem;
+    color: #b8860b;
+    margin-bottom: 8px;
+  }
+  .learn-card ul {
+    margin-left: 18px;
+    font-size: 0.86rem;
+    line-height: 1.75;
+    color: #555;
+  }
+  .learn-card .when { color: #c0392b; font-weight: bold; }
+  .learn-card .do   { color: #2e7d32; font-weight: bold; }
+  .learn-card .dont { color: #888; }
+
+  .scenario-progress {
+    text-align: center;
+    font-size: 0.82rem;
+    color: #888;
+    margin-bottom: 14px;
+  }
+
+  .practice-layout {
+    display: flex;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .journey-bar-wrap {
+    flex-shrink: 0;
+    width: 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .journey-bar-wrap .label-top {
+    font-size: 0.65rem;
+    color: #4a7c59;
+    font-weight: bold;
+    margin-bottom: 6px;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .journey-bar-wrap .label-bottom {
+    font-size: 0.65rem;
+    color: #888;
+    margin-top: 6px;
+    text-align: center;
+  }
+
+  .journey-bar {
+    position: relative;
+    width: 28px;
+    flex: 1;
+    min-height: 280px;
+    background: #fde8e8;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid #f0c4c4;
+  }
+
+  .journey-fill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 0%;
+    background: linear-gradient(0deg, #e07070, #f5a623, #4a7c59);
+    border-radius: 0 0 12px 12px;
+    transition: height 0.7s ease;
+  }
+
+  .journey-milestone {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #e8c4c4;
+    z-index: 1;
+  }
+
+  .journey-milestone.reached {
+    background: #4a7c59;
+    border-color: #4a7c59;
+  }
+
+  .journey-milestone.m1 { bottom: 33%; }
+  .journey-milestone.m2 { bottom: 66%; }
+  .journey-milestone.m3 { bottom: 97%; }
+
+  .practice-main { flex: 1; min-width: 0; }
+
+  .teen-status {
+    text-align: center;
+    padding: 16px;
+    background: #fff5f5;
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+  .teen-emoji { font-size: 3rem; display: block; margin-bottom: 8px; }
+  .teen-mood  { font-size: 1rem; font-weight: bold; color: #c0392b; }
+  .teen-desc  { font-size: 0.85rem; color: #666; margin-top: 4px; }
+
+  .learn-recap {
+    background: #eef4f8;
+    border-left: 4px solid #5b8fd4;
+    padding: 12px 14px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.86rem;
+    line-height: 1.7;
+    margin-bottom: 14px;
+    display: none;
+  }
+  .learn-recap.show { display: block; }
+
+  .action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .action-btn {
+    padding: 12px 10px;
+    border: 2px solid #e07070;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-family: inherit;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .action-btn:hover:not(:disabled) { background: #fde8e8; }
+  .action-btn:disabled { opacity: 0.6; cursor: default; }
+  .action-btn.correct { background: #e8f5e9; border-color: #4a7c59; }
+  .action-btn.wrong   { background: #fde8e8; border-color: #c0392b; }
+
+  .complete-banner {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    background: #e8f5e9;
+    border-radius: 10px;
+    color: #2e7d32;
+    line-height: 1.8;
+  }
+  .complete-banner.show { display: block; }
+
+  #practice-section { display: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🐕 第四章 · 服务</h1>
+  <p>先学习抚慰犬能做什么，再帮助有心理困扰的青少年</p>
+</header>
+
+<div class="layout">
+  <aside class="sidebar sidebar-left" id="sidebar-left"></aside>
+
+  <main class="main-center">
+    <div class="page-card theme-4">
+      <div class="page-card-header">
+        <div class="num">4</div>
+        <div>
+          <h2>服务 · 陪伴青少年</h2>
+          <p id="sub-title">第一步：学习抚慰犬的工作手册</p>
+        </div>
+      </div>
+      <div class="page-card-body">
+
+        <div class="phase-tabs">
+          <div class="phase-tab active" id="tab-learn">① 学习</div>
+          <div class="phase-tab" id="tab-practice">② 实践</div>
+        </div>
+
+        <!-- 学习阶段 -->
+        <section id="learn-section">
+          <p>在帮助青少年之前，你需要先了解：<strong>当青少年出现不同状态时，抚慰犬应该做什么、不应该做什么。</strong>请记住以下对应关系，接下来的实践将考查你的应用能力。</p>
+
+          <div class="learn-card">
+            <h4>😰 当青少年焦虑 / 紧张时</h4>
+            <ul>
+              <li><span class="when">表现：</span>呼吸急促、手抖、坐立不安、考前或演讲前紧张</li>
+              <li><span class="do">抚慰犬应该：</span>用平静的身体贴近对方，引导跟随狗狗节奏<strong>缓慢深呼吸</strong>，帮助神经系统放松</li>
+              <li><span class="dont">不应该：</span>大声吠叫、兴奋地扑人、强行带离而不做情绪安抚</li>
+            </ul>
+          </div>
+
+          <div class="learn-card">
+            <h4>😢 当青少年情绪低落时</h4>
+            <ul>
+              <li><span class="when">表现：</span>独自沉默、不愿说话、哭泣、感到孤独</li>
+              <li><span class="do">抚慰犬应该：</span><strong>静静靠近陪伴</strong>，不强迫交流；趴下让对方抚摸，帮助释放催产素</li>
+              <li><span class="dont">不应该：</span>叼球强迫玩耍、吠叫引人注意、离开对方身边</li>
+            </ul>
+          </div>
+
+          <div class="learn-card">
+            <h4>😨 当青少年社交恐惧时</h4>
+            <ul>
+              <li><span class="when">表现：</span>在人群中躲藏、不敢对视、回避集体活动</li>
+              <li><span class="do">抚慰犬应该：</span>充当<strong>社交桥梁</strong>——他人可以通过与你互动，自然地和青少年展开交流，降低社交压力</li>
+              <li><span class="dont">不应该：</span>仅陪伴不帮助社交、直接带离所有场合、端坐展示训练成果</li>
+            </ul>
+          </div>
+
+          <div class="learn-card" style="background:#fde8e8;border-color:#e8c4c4">
+            <h4>🚫 抚慰犬永远不能做的事</h4>
+            <ul>
+              <li>对青少年或他人<strong>扑人、吠叫</strong></li>
+              <li>在对方未准备好时<strong>强迫互动</strong></li>
+              <li>用自己的行为<strong>增加紧张感</strong>而非降低</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 实践阶段 -->
+        <section id="practice-section">
+          <div class="practice-layout">
+            <div class="journey-bar-wrap">
+              <div class="label-top">🎉<br>完成</div>
+              <div class="journey-bar" id="journey-bar">
+                <div class="journey-fill" id="journey-fill"></div>
+                <div class="journey-milestone m1" id="ms-1"></div>
+                <div class="journey-milestone m2" id="ms-2"></div>
+                <div class="journey-milestone m3" id="ms-3"></div>
+              </div>
+              <div class="label-bottom">开始</div>
+            </div>
+
+            <div class="practice-main">
+              <div class="scenario-progress" id="scenario-progress">场景 1 / 3 · 已帮助 0 人</div>
+
+              <div class="learn-recap show" id="learn-recap"></div>
+
+              <div class="teen-status">
+                <span class="teen-emoji" id="teen-emoji">😰</span>
+                <div class="teen-mood" id="teen-mood">焦虑不安</div>
+                <div class="teen-desc" id="teen-desc"></div>
+              </div>
+
+              <p style="font-size:0.88rem;margin-bottom:10px">根据你学到的知识，选择此时最合适的安抚方式：</p>
+              <div class="action-grid" id="action-grid"></div>
+              <div class="feedback" id="feedback"></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="complete-banner" id="complete-banner">
+          🎉 恭喜！你运用所学成功帮助了三名青少年！<br>
+          <span style="font-size:0.88rem">你已完成《同行四章》的全部旅程。</span>
+        </div>
+
+      </div>
+      <div class="page-card-footer">
+        <a href="index.html" class="btn btn-outline">← 返回地图</a>
+        <button class="btn btn-primary" id="btn-to-practice">我已记住，开始实践 →</button>
+        <button class="btn btn-success" id="btn-next-scenario" style="display:none">下一场景 →</button>
+      </div>
+    </div>
+  </main>
+
+  <aside class="sidebar sidebar-right" id="sidebar-right"></aside>
+</div>
+
+<footer>同行四章 · 第四章 服务</footer>
+
+<script src="common.js"></script>
+<script>
+if (!isPartUnlocked(4)) window.location.href = 'index.html';
+
+const scenarios = [
+  {
+    emoji: '😰', mood: '焦虑不安',
+    desc: '小明明天要参加重要考试，现在坐在书桌前，双手发抖，呼吸急促，无法集中注意力。',
+    recap: '💡 复习：青少年<strong>焦虑紧张</strong>时 → 抚慰犬应引导<strong>缓慢深呼吸</strong>，用平静存在感帮助放松。',
+    correct: 'breathe',
+    actions: [
+      { id: 'breathe', label: '🌬 引导深呼吸', explain: '正确！你安静地趴在小明手边，他用你的呼吸节奏慢慢平静下来，这正是焦虑时最有效的抚慰方式。' },
+      { id: 'lick',    label: '👅 兴奋舔脸',   explain: '不太合适。过度刺激可能让焦虑中的青少年更加紧张，应先帮助平静呼吸。' },
+      { id: 'bark',    label: '🐕 吠叫提醒',   explain: '错误！吠叫会增加紧张感，焦虑的青少年需要安静、平稳的环境。' },
+      { id: 'fetch',   label: '🎾 叼球玩耍',   explain: '错误！强迫玩耍不能解决焦虑，青少年现在需要的是情绪稳定而非分散注意。' }
+    ]
+  },
+  {
+    emoji: '😢', mood: '情绪低落',
+    desc: '小红刚和朋友大吵一架，独自坐在教室角落，抱着膝盖，眼眶泛红，谁跟她说话她都不回应。',
+    recap: '💡 复习：青少年<strong>情绪低落</strong>时 → 抚慰犬应<strong>静静靠近陪伴</strong>，不强迫交流，允许抚摸。',
+    correct: 'cuddle',
+    actions: [
+      { id: 'cuddle', label: '🤗 静静靠近陪伴', explain: '正确！你默默趴在她脚边，不吵不闹。过了一会儿，小红伸手摸了摸你的头，情绪渐渐缓和。' },
+      { id: 'pet',    label: '✋ 趴下让她抚摸', explain: '也可以，但此刻小红还没准备好互动。先静静陪伴、建立安全感是更优先的选择。' },
+      { id: 'fetch',  label: '🎾 叼球让她玩',   explain: '错误！强迫情绪低落的人立即参与活动，可能让他们感到被忽视真实感受。' },
+      { id: 'bark',   label: '🐕 吠叫引人来',   explain: '错误！突然引人注意可能让小红感到尴尬和压力，加剧低落情绪。' }
+    ]
+  },
+  {
+    emoji: '😨', mood: '社交恐惧',
+    desc: '小华参加班级集体活动，一直躲在人群最后面，低着头，不敢和任何人对视，身体微微发抖。',
+    recap: '💡 复习：青少年<strong>社交恐惧</strong>时 → 抚慰犬应充当<strong>社交桥梁</strong>，帮助他人自然接近青少年。',
+    correct: 'bridge',
+    actions: [
+      { id: 'bridge', label: '🤝 充当社交桥梁', explain: '正确！同学走过来摸你，顺势和小华聊起了你，小华也自然地加入了对话，社交压力大大降低。' },
+      { id: 'cuddle', label: '🤗 只陪伴不社交', explain: '部分正确，但仅陪伴无法帮助克服社交恐惧。充当桥梁才是抚慰犬的独特价值。' },
+      { id: 'leave',  label: '🚪 带她离开人群', explain: '错误！直接逃离场合无法帮助青少年面对社交恐惧，反而强化了回避行为。' },
+      { id: 'sit',    label: '🪑 端坐展示技能', explain: '错误！展示训练成果与服务青少年的需求无关，此刻需要的是社交支持。' }
+    ]
+  }
+];
+
+let currentScenario = 0;
+let answered = false;
+let helpedCount = 0;
+const TOTAL_TEENS = 3;
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function updateJourneyBar() {
+  const pct = (helpedCount / TOTAL_TEENS) * 100;
+  document.getElementById('journey-fill').style.height = pct + '%';
+  for (let i = 1; i <= TOTAL_TEENS; i++) {
+    document.getElementById('ms-' + i).classList.toggle('reached', helpedCount >= i);
+  }
+  document.getElementById('scenario-progress').textContent =
+    `场景 ${currentScenario + 1} / ${TOTAL_TEENS} · 已帮助 ${helpedCount} 人`;
+}
+
+function showFeedback(msg, type) {
+  const fb = document.getElementById('feedback');
+  fb.innerHTML = msg;
+  fb.className = 'feedback show ' + type;
+}
+
+function enterPractice() {
+  document.getElementById('learn-section').style.display = 'none';
+  document.getElementById('practice-section').style.display = 'block';
+  document.getElementById('btn-to-practice').style.display = 'none';
+  document.getElementById('sub-title').textContent = '第二步：运用所学，帮助青少年';
+  document.getElementById('tab-learn').classList.remove('active');
+  document.getElementById('tab-learn').classList.add('done');
+  document.getElementById('tab-practice').classList.add('active');
+  helpedCount = 0;
+  updateJourneyBar();
+  loadScenario(0);
+}
+
+function loadScenario(index) {
+  if (index >= scenarios.length) {
+    document.getElementById('practice-section').style.display = 'none';
+    document.getElementById('complete-banner').classList.add('show');
+    document.getElementById('btn-next-scenario').style.display = 'none';
+    completePart(4, { serviceCount: scenarios.length });
+    initSidebars();
+    return;
+  }
+
+  currentScenario = index;
+  answered = false;
+  const sc = scenarios[index];
+
+  document.getElementById('learn-recap').innerHTML = sc.recap;
+  document.getElementById('teen-emoji').textContent = sc.emoji;
+  document.getElementById('teen-mood').textContent = sc.mood;
+  document.getElementById('teen-desc').textContent = sc.desc;
+  document.getElementById('feedback').className = 'feedback';
+  document.getElementById('btn-next-scenario').style.display = 'none';
+  updateJourneyBar();
+
+  const grid = document.getElementById('action-grid');
+  grid.innerHTML = '';
+  shuffleArray(sc.actions).forEach(action => {
+    const btn = document.createElement('button');
+    btn.className = 'action-btn';
+    btn.textContent = action.label;
+    btn.addEventListener('click', () => handleChoice(action, sc, btn));
+    grid.appendChild(btn);
+  });
+}
+
+function handleChoice(action, sc, btn) {
+  if (answered) return;
+  answered = true;
+
+  const buttons = document.querySelectorAll('.action-btn');
+  buttons.forEach(b => b.disabled = true);
+
+  const isCorrect = action.id === sc.correct;
+  btn.classList.add(isCorrect ? 'correct' : 'wrong');
+
+  if (isCorrect) {
+    helpedCount++;
+    updateJourneyBar();
+    showFeedback(action.explain, 'ok');
+    const state = loadState();
+    state.serviceCount = helpedCount;
+    saveState(state);
+    initSidebars();
+    document.getElementById('btn-next-scenario').style.display = 'inline-block';
+    document.getElementById('btn-next-scenario').textContent =
+      currentScenario < scenarios.length - 1 ? '下一位青少年 →' : '完成全部旅程 🎉';
+  } else {
+    showFeedback(action.explain + '<br><br>请再想一想，参考上方的复习提示。', 'err');
+    setTimeout(() => {
+      answered = false;
+      buttons.forEach(b => { b.disabled = false; b.classList.remove('wrong', 'correct'); });
+      document.getElementById('feedback').className = 'feedback';
+    }, 2500);
+  }
+}
+
+document.getElementById('btn-to-practice').addEventListener('click', enterPractice);
+
+document.getElementById('btn-next-scenario').addEventListener('click', () => {
+  loadScenario(currentScenario + 1);
+});
+
+document.addEventListener('DOMContentLoaded', initSidebars);
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>同行四章 · 第三章 售卖</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+  .info-card {
+    background: #f8f4fc;
+    border-left: 4px solid #9b72c4;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+  .info-card strong { color: #7b52a0; }
+  .read-progress {
+    font-size: 0.8rem;
+    color: #888;
+    text-align: center;
+    margin-top: 12px;
+  }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🐕 第三章 · 售卖</h1>
+  <p>了解抚慰犬如何被分配——这一站以阅读为主</p>
+</header>
+
+<div class="layout">
+  <aside class="sidebar sidebar-left" id="sidebar-left"></aside>
+
+  <main class="main-center">
+    <div class="page-card theme-3">
+      <div class="page-card-header">
+        <div class="num">3</div>
+        <div>
+          <h2>售卖 · 如何获得一只抚慰犬</h2>
+          <p>抚慰犬不是商品，而是通过正规渠道分配给有需要的人</p>
+        </div>
+      </div>
+      <div class="page-card-body">
+        <p>抚慰犬并非普通宠物，不能随意买卖。合格的抚慰犬通过专业机构培育、训练后，再分配给有需要的人群，尤其是有心理健康需求的青少年及其家庭。</p>
+
+        <div class="info-card">
+          <strong>🏛 专业机构</strong><br>
+          各地抚慰犬认证组织、专业治疗犬培训机构等，提供经过认证的抚慰犬，需提交申请材料并通过评估。
+        </div>
+        <div class="info-card">
+          <strong>🏫 学校 / 医院合作</strong><br>
+          部分中学、高校及心理专科医院与抚慰犬机构合作，为青少年提供定期抚慰犬访问服务，无需个人购买。
+        </div>
+        <div class="info-card">
+          <strong>📋 申请流程</strong><br>
+          ① 提交需求申请 → ② 专业机构评估（身体状况、心理需求）→ ③ 匹配适合的犬只 → ④ 共同适应期训练 → ⑤ 正式服务
+        </div>
+        <div class="info-card">
+          <strong>⚠️ 注意事项</strong><br>
+          请通过正规渠道获取抚慰犬，切勿购买未经训练的普通宠物冒充抚慰犬，这不仅无效，还可能造成安全隐患。
+        </div>
+
+        <p class="read-progress" id="read-hint">请阅读以上内容，滚动到底部后即可继续</p>
+      </div>
+      <div class="page-card-footer">
+        <a href="index.html" class="btn btn-outline">← 返回地图</a>
+        <button class="btn btn-primary" id="btn-continue" disabled>我已了解，前往服务阶段 →</button>
+      </div>
+    </div>
+  </main>
+
+  <aside class="sidebar sidebar-right" id="sidebar-right"></aside>
+</div>
+
+<footer>同行四章 · 第三章 售卖</footer>
+
+<script src="common.js"></script>
+<script>
+if (!isPartUnlocked(3)) window.location.href = 'index.html';
+
+const btn = document.getElementById('btn-continue');
+const hint = document.getElementById('read-hint');
+
+function checkScroll() {
+  const scrolled = window.scrollY + window.innerHeight >= document.body.scrollHeight - 40;
+  const card = document.querySelector('.page-card-body');
+  const cardBottom = card.getBoundingClientRect().bottom;
+  const visible = cardBottom <= window.innerHeight + 20;
+
+  if (scrolled || visible) {
+    btn.disabled = false;
+    hint.textContent = '✓ 阅读完成，可以前往下一阶段';
+    hint.style.color = '#4a7c59';
+  }
+}
+
+window.addEventListener('scroll', checkScroll);
+setTimeout(checkScroll, 500);
+setTimeout(() => { btn.disabled = false; hint.textContent = '✓ 可以前往下一阶段'; }, 3000);
+
+btn.addEventListener('click', () => {
+  completePart(3);
+  window.location.href = 'part4.html';
+});
+
+if (isPartCompleted(3)) {
+  btn.disabled = false;
+  btn.textContent = '再次进入服务阶段 →';
+}
+
+document.addEventListener('DOMContentLoaded', initSidebars);
+</script>
+</body>
+</html>
